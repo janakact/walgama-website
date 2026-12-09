@@ -1,0 +1,109 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getEntry } from 'astro:content';
+import { Image, getImage } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Tile from '../../components/Tile.astro';
+import { getProducts, getSettings, categoryUrl, productUrl } from '../../lib';
+
+export const getStaticPaths = (async () => {
+  const products = await getProducts();
+  return products.map((product) => ({ params: { slug: product.id }, props: { product } }));
+}) satisfies GetStaticPaths;
+
+const { product } = Astro.props;
+const p = product.data;
+const category = await getEntry(p.category);
+const related = (await getProducts(p.category.id)).filter((r) => r.id !== product.id).slice(0, 4);
+const settings = await getSettings();
+const buyLink = p.darazLink ?? (settings.darazStore ? `${settings.darazStore}?q=${encodeURIComponent(p.name)}` : undefined);
+const ogImage = p.image ? (await getImage({ src: p.image, width: 800, format: 'jpeg' })).src : undefined;
+const description = p.bestFor ?? `${p.name} by Walgama Ayurveda`;
+const details = [
+  { label: 'Best for', value: p.bestFor },
+  { label: 'Ingredients', value: p.ingredients },
+  { label: 'Suggested use', value: p.suggestedUse },
+].filter((d) => d.value);
+---
+
+<Base title={p.name} description={description} image={ogImage}>
+  <div class="mx-auto max-w-6xl px-4 pb-20">
+    <div class="breadcrumbs py-5 text-sm">
+      <ul>
+        <li><a href="/#products">Products</a></li>
+        {category && <li><a href={categoryUrl(category.id)}>{category.data.name}</a></li>}
+        <li>{p.name}</li>
+      </ul>
+    </div>
+
+    <article class="grid items-start gap-8 md:grid-cols-[minmax(0,420px)_1fr] md:gap-12">
+      <div class="card bg-base-100 p-6 shadow-sm ring-1 ring-base-300 md:sticky md:top-24">
+        {
+          p.image && (
+            <Image
+              src={p.image}
+              alt={p.name}
+              widths={[360, 560, 840]}
+              sizes="(max-width: 768px) 90vw, 420px"
+              loading="eager"
+              class="mx-auto max-h-[460px] w-auto object-contain"
+            />
+          )
+        }
+      </div>
+
+      <div>
+        <h1 class="text-3xl font-bold text-primary sm:text-4xl">{p.name}</h1>
+        {p.nameSinhala && <p lang="si" class="mt-1 text-xl text-secondary">{p.nameSinhala}</p>}
+        {p.descriptionSinhala && <p lang="si" class="mt-4">{p.descriptionSinhala}</p>}
+
+        {
+          p.packSizes.length > 0 && (
+            <div class="mt-6">
+              <h2 class="text-xs font-bold tracking-wider text-base-content/60 uppercase">Pack sizes</h2>
+              <div class="mt-2 flex flex-wrap gap-2">
+                {p.packSizes.map((s) => <span class="badge badge-lg badge-soft badge-primary">{s}</span>)}
+              </div>
+            </div>
+          )
+        }
+
+        <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+          {buyLink && <a class="btn btn-secondary" href={buyLink} target="_blank" rel="noopener">Buy on Daraz</a>}
+          {settings.whatsapp && (
+            <a class="btn btn-outline btn-primary" href={`https://wa.me/${settings.whatsapp}?text=${encodeURIComponent(`Hello, I'd like to order ${p.name}`)}`} target="_blank" rel="noopener">
+              Order on WhatsApp
+            </a>
+          )}
+        </div>
+
+        {
+          details.length > 0 && (
+            <div class="mt-8 divide-y divide-base-300 rounded-box bg-base-100 ring-1 ring-base-300">
+              {details.map((d, i) => (
+                <div class="collapse-arrow collapse rounded-none">
+                  <input type="checkbox" checked={i === 0} aria-label={d.label} />
+                  <div class="collapse-title font-display font-semibold">{d.label}</div>
+                  <div class="collapse-content text-base-content/85">
+                    <p>{d.value}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )
+        }
+      </div>
+    </article>
+
+    {
+      related.length > 0 && (
+        <section class="mt-16">
+          <h2 class="mb-6 text-2xl font-bold text-primary">More from {category?.data.name}</h2>
+          <div class="grid grid-cols-2 gap-3 sm:gap-6 md:grid-cols-4">
+            {related.map((r) => <Tile href={productUrl(r.id)} title={r.data.name} titleSinhala={r.data.nameSinhala} image={r.data.image} />)}
+          </div>
+        </section>
+      )
+    }
+  </div>
+</Base>

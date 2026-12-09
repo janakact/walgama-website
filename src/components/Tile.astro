@@ -1,0 +1,38 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  href: string;
+  title: string;
+  titleSinhala?: string;
+  image?: ImageMetadata;
+}
+
+const { href, title, titleSinhala, image } = Astro.props;
+---
+
+<a
+  href={href}
+  class="card group overflow-hidden bg-base-100 shadow-sm ring-1 ring-base-300 transition hover:-translate-y-1 hover:shadow-lg"
+>
+  <figure class="aspect-square bg-gradient-to-b from-base-200 to-base-300/60 sm:aspect-[4/3]">
+    {
+      image ? (
+        <Image
+          src={image}
+          alt=""
+          widths={[240, 400, 560]}
+          sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 280px"
+          class="h-full w-full object-contain p-3 transition group-hover:scale-105"
+        />
+      ) : (
+        <span class="text-5xl" aria-hidden="true">🌿</span>
+      )
+    }
+  </figure>
+  <div class="card-body gap-0.5 p-3 sm:p-4">
+    <h3 class="card-title text-base leading-snug sm:text-lg">{title}</h3>
+    {titleSinhala && <p lang="si" class="text-sm text-base-content/70">{titleSinhala}</p>}
+  </div>
+</a>

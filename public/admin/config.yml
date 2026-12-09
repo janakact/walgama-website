@@ -1,0 +1,180 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+#
+# Content editor for walgamaayurveda.com. Field names must match src/content.config.ts.
+# Every image is stored in src/assets/uploads and referenced relative to the content
+# file (../../assets/uploads/x.webp) so Astro can optimise it at build time.
+
+backend:
+  name: github
+  repo: janakact/walgama-website
+  branch: main
+  # For "Sign in with GitHub" instead of a token, deploy sveltia-cms-auth and set:
+  # base_url: https://<your-worker>.workers.dev
+
+site_url: https://walgamaayurveda.com
+app_title: Walgama website editor
+logo:
+  src: /icon-512.png
+
+# global default (must be absolute); every collection and image field below overrides
+# public_folder with the path relative to the content file
+media_folder: /src/assets/uploads
+public_folder: /src/assets/uploads
+
+media_libraries:
+  all:
+    # phone photos are converted to WebP and shrunk in the browser before upload
+    transformations:
+      raster_image:
+        format: webp
+        quality: 85
+        width: 2000
+        height: 2000
+  default:
+    config:
+      slugify_filename: true
+
+output:
+  omit_empty_optional_fields: true
+
+collections:
+  - name: slides
+    label: Home carousel
+    label_singular: Slide
+    description: The large pictures at the top of the home page. Lower "order" numbers show first.
+    folder: src/content/slides
+    extension: yml
+    create: true
+    slug: 'slide-{{title}}'
+    identifier_field: title
+    sortable_fields: [order, title]
+    media_folder: ../../assets/uploads
+    public_folder: ../../assets/uploads
+    summary: '{{order}}. {{title}}'
+    fields:
+      - { name: order, label: Order, widget: number, default: 10, hint: 'Lower numbers appear first.' }
+      - { name: title, label: Title (English), widget: string }
+      - { name: subtitle, label: Subtitle (Sinhala), widget: string, required: false }
+      - { name: image, label: Picture, widget: image, hint: 'A wide landscape photo works best.' }
+
+  - name: categories
+    label: Product categories
+    label_singular: Category
+    folder: src/content/categories
+    extension: yml
+    create: true
+    slug: '{{name}}'
+    identifier_field: name
+    sortable_fields: [order, name]
+    media_folder: ../../assets/uploads
+    public_folder: ../../assets/uploads
+    summary: '{{order}}. {{name}}'
+    fields:
+      - { name: order, label: Order, widget: number, default: 10, hint: 'Lower numbers appear first.' }
+      - { name: name, label: Name (English), widget: string, hint: 'The web address is made from this name when the category is created.' }
+      - { name: nameSinhala, label: Name (Sinhala), widget: string, required: false }
+      - { name: image, label: Picture, widget: image, required: false, hint: 'Optional. If empty, the first product''s picture is used.' }
+
+  - name: products
+    label: Products
+    label_singular: Product
+    folder: src/content/products
+    extension: yml
+    create: true
+    slug: '{{name}}'
+    identifier_field: name
+    sortable_fields: [name, category, order]
+    media_folder: ../../assets/uploads
+    public_folder: ../../assets/uploads
+    summary: '{{name}} ({{category}})'
+    fields:
+      - { name: name, label: Name (English), widget: string, hint: 'The web address is made from this name when the product is created.' }
+      - { name: nameSinhala, label: Name (Sinhala), widget: string, required: false }
+      - name: category
+        label: Category
+        widget: relation
+        collection: categories
+        value_field: '{{slug}}'
+        display_fields: [name]
+        search_fields: [name, nameSinhala]
+      - { name: order, label: Order in category, widget: number, default: 10, hint: 'Lower numbers appear first.' }
+      - { name: image, label: Picture, widget: image, required: false }
+      - { name: descriptionSinhala, label: Description (Sinhala), widget: text, required: false }
+      - { name: bestFor, label: Best for, widget: text, required: false }
+      - { name: ingredients, label: Ingredients, widget: text, required: false }
+      - { name: suggestedUse, label: Suggested use, widget: text, required: false }
+      - name: packSizes
+        label: Pack sizes
+        label_singular: Pack size
+        widget: list
+        required: false
+        hint: 'For example: 28ml, 185ml'
+      - { name: darazLink, label: Daraz link, widget: string, required: false, hint: 'Link to this product on Daraz. Leave empty to search the Walgama store.' }
+
+  - name: pages
+    label: Pages
+    files:
+      - name: about
+        label: About us
+        file: src/content/pages/about.yml
+        fields:
+          - { name: aboutEnglish, label: About (English), widget: text }
+          - { name: aboutSinhala, label: About (Sinhala), widget: text, required: false }
+          - name: founderImage
+            label: Founder photo
+            widget: image
+            required: false
+            media_folder: /src/assets/uploads
+            public_folder: ../../assets/uploads
+          - { name: objectiveEnglish, label: Objective (English), widget: text, required: false }
+          - { name: objectiveSinhala, label: Objective (Sinhala), widget: text, required: false }
+          - { name: visionEnglish, label: Vision (English), widget: text, required: false }
+          - { name: visionSinhala, label: Vision (Sinhala), widget: text, required: false }
+          - name: achievements
+            label: Achievements
+            label_singular: Achievement
+            widget: list
+            required: false
+            summary: '{{english}}'
+            fields:
+              - { name: english, label: English, widget: string }
+              - { name: sinhala, label: Sinhala, widget: string, required: false }
+              - name: image
+                label: Picture
+                widget: image
+                required: false
+                media_folder: /src/assets/uploads
+                public_folder: ../../assets/uploads
+      - name: services
+        label: Services
+        file: src/content/pages/services.yml
+        fields:
+          - { name: english, label: Services (English), widget: text }
+          - { name: sinhala, label: Services (Sinhala), widget: text, required: false }
+          - name: images
+            label: Pictures
+            widget: image
+            multiple: true
+            required: false
+            media_folder: /src/assets/uploads
+            public_folder: ../../assets/uploads
+
+  - name: settings
+    label: Settings
+    files:
+      - name: site
+        label: Contact details and links
+        file: src/content/settings/site.yml
+        fields:
+          - { name: companyName, label: Company name, widget: string }
+          - { name: shortName, label: Short name, widget: string, hint: 'Used in browser tab titles.' }
+          - { name: description, label: Site description, widget: text, hint: 'Shown by Google under the site name.' }
+          - { name: address, label: Address, widget: string }
+          - { name: phone, label: Phone number, widget: string }
+          - { name: whatsapp, label: WhatsApp number, widget: string, required: false, hint: 'International format without + or spaces, e.g. 94771718875' }
+          - { name: facebook, label: Facebook page, widget: string, required: false }
+          - { name: instagram, label: Instagram page, widget: string, required: false }
+          - { name: youtube, label: YouTube channel, widget: string, required: false }
+          - { name: darazStore, label: Daraz store, widget: string, required: false }
+          - { name: formspreeId, label: Formspree form ID, widget: string, required: false, hint: 'Contact form messages are emailed through Formspree.' }
+          - { name: mapQuery, label: Google Maps search, widget: string, required: false }

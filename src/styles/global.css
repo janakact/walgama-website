@@ -1,0 +1,81 @@
+@import 'tailwindcss';
+
+@plugin 'daisyui' {
+  themes: false;
+}
+
+/* Brand theme: deep herbal green + gold on warm paper */
+@plugin 'daisyui/theme' {
+  name: 'walgama';
+  default: true;
+  color-scheme: light;
+  --color-base-100: oklch(98.5% 0.012 90);
+  --color-base-200: oklch(95.5% 0.022 88);
+  --color-base-300: oklch(91% 0.03 88);
+  --color-base-content: oklch(26% 0.02 140);
+  --color-primary: oklch(38% 0.08 150);
+  --color-primary-content: oklch(97% 0.01 150);
+  --color-secondary: oklch(62% 0.13 80);
+  --color-secondary-content: oklch(99% 0.01 90);
+  --color-accent: oklch(78% 0.13 85);
+  --color-accent-content: oklch(28% 0.05 80);
+  --color-neutral: oklch(27% 0.05 152);
+  --color-neutral-content: oklch(95% 0.01 140);
+  --color-info: oklch(70% 0.12 230);
+  --color-info-content: oklch(25% 0.05 230);
+  --color-success: oklch(65% 0.15 150);
+  --color-success-content: oklch(98% 0.01 150);
+  --color-warning: oklch(82% 0.16 85);
+  --color-warning-content: oklch(35% 0.08 60);
+  --color-error: oklch(62% 0.2 25);
+  --color-error-content: oklch(98% 0.01 25);
+  --radius-selector: 2rem;
+  --radius-field: 0.5rem;
+  --radius-box: 1rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 1;
+  --noise: 0;
+}
+
+@theme {
+  --font-sans: 'Lato', 'Noto Sans Sinhala', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Raleway', 'Noto Sans Sinhala', ui-sans-serif, system-ui, sans-serif;
+  --font-sinhala: 'Noto Sans Sinhala', 'Iskoola Pota', sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4.5rem;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  /* Sinhala needs a little more line height for vowel signs above and below */
+  [lang='si'] {
+    font-family: var(--font-sinhala);
+    line-height: 1.85;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@utility section-title {
+  @apply font-display text-3xl font-bold text-primary text-center sm:text-4xl;
+
+  &::after {
+    content: '';
+    @apply mx-auto mt-3 block h-1 w-16 rounded-full bg-secondary;
+  }
+}

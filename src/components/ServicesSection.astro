@@ -1,0 +1,28 @@
+---
+import { Image } from 'astro:assets';
+import { getPage } from '../lib';
+
+const services = await getPage('services');
+---
+
+<section id="services" class="px-4 py-16 sm:py-20">
+  <div class="mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-[3fr_2fr]">
+    <div>
+      <h2 class="section-title mb-8 md:text-left md:after:mx-0">Services</h2>
+      <p class="text-lg">{services.english}</p>
+      {services.sinhala && <p lang="si" class="mt-4 text-base-content/75">{services.sinhala}</p>}
+    </div>
+    <div class="grid grid-cols-3 gap-3 md:grid-cols-2">
+      {
+        services.images.map((img, i) => (
+          <Image
+            src={img}
+            alt=""
+            width={400}
+            class:list={['rounded-box bg-base-200 shadow-md', { 'md:col-span-2 md:mx-auto md:w-2/3': i === 0 }]}
+          />
+        ))
+      }
+    </div>
+  </div>
+</section>

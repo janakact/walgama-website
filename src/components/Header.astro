@@ -1,0 +1,26 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo.png';
+import { navLinks } from '../lib';
+
+---
+
+<header class="sticky top-0 z-40 border-b border-base-300/70 bg-base-100/90 backdrop-blur">
+  <div class="navbar mx-auto max-w-6xl px-4">
+    <div class="flex-1">
+      <a href="/" aria-label="Walgama Ayurveda home">
+        <Image src={logo} alt="Walgama Ayurveda" height={48} densities={[1, 2, 3]} loading="eager" class="h-12 w-auto" />
+      </a>
+    </div>
+    <nav class="hidden md:block" aria-label="Main">
+      <ul class="menu menu-horizontal gap-1 font-display font-semibold">
+        {navLinks.map((l) => <li><a href={l.href} class="hover:text-secondary">{l.label}</a></li>)}
+      </ul>
+    </nav>
+    <label for="nav-drawer" class="btn btn-square btn-ghost md:hidden" aria-label="Open menu">
+      <svg class="size-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"></path>
+      </svg>
+    </label>
+  </div>
+</header>

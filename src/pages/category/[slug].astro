@@ -1,0 +1,53 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Base from '../../layouts/Base.astro';
+import Tile from '../../components/Tile.astro';
+import { getCategories, getProducts, productUrl, categoryUrl } from '../../lib';
+
+export const getStaticPaths = (async () => {
+  const categories = await getCategories();
+  return categories.map((category) => ({ params: { slug: category.id }, props: { category, categories } }));
+}) satisfies GetStaticPaths;
+
+const { category, categories } = Astro.props;
+const products = await getProducts(category.id);
+---
+
+<Base title={category.data.name} description={`${category.data.name} – Walgama Ayurveda products`}>
+  <div class="mx-auto max-w-6xl px-4 pb-20">
+    <div class="breadcrumbs py-5 text-sm">
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/#products">Products</a></li>
+        <li>{category.data.name}</li>
+      </ul>
+    </div>
+
+    <h1 class="text-3xl font-bold text-primary sm:text-4xl">{category.data.name}</h1>
+    {category.data.nameSinhala && <p lang="si" class="text-lg text-base-content/70">{category.data.nameSinhala}</p>}
+
+    <!-- quick switch between categories; scrolls sideways on phones -->
+    <nav class="-mx-4 mt-6 overflow-x-auto px-4 pb-2" aria-label="Categories">
+      <ul class="flex w-max gap-2">
+        {
+          categories.map((c) => (
+            <li>
+              <a
+                href={categoryUrl(c.id)}
+                class:list={['badge badge-lg whitespace-nowrap', c.id === category.id ? 'badge-primary' : 'badge-outline hover:badge-primary']}
+                aria-current={c.id === category.id ? 'page' : undefined}
+              >
+                {c.data.name}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="mt-6 grid grid-cols-2 gap-3 sm:gap-6 md:grid-cols-3 lg:grid-cols-4">
+      {products.map((p) => <Tile href={productUrl(p.id)} title={p.data.name} titleSinhala={p.data.nameSinhala} image={p.data.image} />)}
+    </div>
+    {products.length === 0 && <p class="mt-6 text-base-content/70">No products in this category yet.</p>}
+  </div>
+</Base>

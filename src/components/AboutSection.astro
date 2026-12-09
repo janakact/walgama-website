@@ -1,0 +1,66 @@
+---
+import { Image } from 'astro:assets';
+import { getPage } from '../lib';
+
+const about = await getPage('about');
+const blocks = [
+  { title: 'Objective', en: about.objectiveEnglish, si: about.objectiveSinhala },
+  { title: 'Vision', en: about.visionEnglish, si: about.visionSinhala },
+];
+---
+
+<section id="about" class="bg-gradient-to-br from-neutral to-primary px-4 py-16 text-neutral-content sm:py-20">
+  <div class="mx-auto max-w-6xl">
+    <h2 class="section-title mb-10 text-white">About us</h2>
+
+    <div class="grid items-center gap-8 md:grid-cols-[260px_1fr] md:gap-12">
+      {
+        about.founderImage && (
+          <Image
+            src={about.founderImage}
+            alt="Founder of Walgama Ayurveda"
+            width={520}
+            class="mx-auto aspect-square w-48 rounded-full object-cover ring-4 ring-secondary md:w-full"
+          />
+        )
+      }
+      <div class="space-y-4 text-lg">
+        <p>{about.aboutEnglish}</p>
+        {about.aboutSinhala && <p lang="si" class="text-base opacity-85">{about.aboutSinhala}</p>}
+      </div>
+    </div>
+
+    <div class="mt-12 grid gap-6 md:grid-cols-2">
+      {
+        blocks.map((b) => (
+          <div class="card bg-white/5 ring-1 ring-white/10">
+            <div class="card-body">
+              <h3 class="card-title text-2xl text-accent">{b.title}</h3>
+              <p>{b.en}</p>
+              {b.si && <p lang="si" class="opacity-85">{b.si}</p>}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+
+    {
+      about.achievements.length > 0 && (
+        <>
+          <h3 class="mt-14 mb-6 text-center text-2xl font-bold text-white">Achievements</h3>
+          <div class="mx-auto grid max-w-3xl gap-6 sm:grid-cols-2">
+            {about.achievements.map((a) => (
+              <figure class="card bg-white/5 p-5 text-center ring-1 ring-white/10">
+                {a.image && <Image src={a.image} alt="" width={360} class="mx-auto mb-4 max-h-56 w-auto" />}
+                <figcaption>
+                  <p class="font-semibold">{a.english}</p>
+                  {a.sinhala && <p lang="si" class="text-sm opacity-85">{a.sinhala}</p>}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </>
+      )
+    }
+  </div>
+</section>

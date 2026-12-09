@@ -1,0 +1,72 @@
+---
+import { getSettings } from '../lib';
+
+const s = await getSettings();
+const tel = s.phone.replace(/\s/g, '');
+---
+
+<section id="contact" class="bg-base-200 px-4 py-16 sm:py-20">
+  <div class="mx-auto grid max-w-6xl gap-10 md:grid-cols-2">
+    <div>
+      <h2 class="section-title mb-8 md:text-left md:after:mx-0">Contact us</h2>
+      <p class="font-semibold">{s.companyName}</p>
+      <p>{s.address}</p>
+
+      <div class="my-6 flex flex-wrap gap-3">
+        <a class="btn btn-primary" href={`tel:${tel}`}>📞 {s.phone}</a>
+        {s.whatsapp && <a class="btn btn-success text-white" href={`https://wa.me/${s.whatsapp}`} target="_blank" rel="noopener">WhatsApp</a>}
+      </div>
+
+      {
+        s.formspreeId && (
+          <form class="card bg-base-100 shadow-sm" action={`https://formspree.io/f/${s.formspreeId}`} method="POST" data-contact-form>
+            <fieldset class="fieldset card-body">
+              <legend class="fieldset-legend text-lg">Send us a message</legend>
+              <label class="label" for="cf-email">Email address</label>
+              <input id="cf-email" class="input w-full" type="email" name="_replyto" required autocomplete="email" />
+              <label class="label" for="cf-message">Your message</label>
+              <textarea id="cf-message" class="textarea w-full" name="message" rows="5" required />
+              <button class="btn btn-secondary mt-3 w-full sm:w-auto sm:self-start" type="submit">Send</button>
+              <p class="text-sm" role="status" data-status />
+            </fieldset>
+          </form>
+        )
+      }
+    </div>
+    {
+      s.mapQuery && (
+        <iframe
+          class="h-80 w-full rounded-box border-0 shadow-md md:h-full md:min-h-[420px]"
+          title="Map to Walgama Ayurveda"
+          loading="lazy"
+          src={`https://maps.google.com/maps?q=${encodeURIComponent(s.mapQuery)}&z=13&output=embed`}
+        />
+      )
+    }
+  </div>
+</section>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const status = form.querySelector('[data-status]')!;
+    const button = form.querySelector('button')!;
+    button.disabled = true;
+    status.textContent = 'Sending…';
+    try {
+      const res = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { Accept: 'application/json' },
+      });
+      if (!res.ok) throw new Error(String(res.status));
+      form.reset();
+      status.textContent = 'Thanks! We received your message.';
+    } catch {
+      status.textContent = 'Sorry, the message could not be sent. Please call us instead.';
+    } finally {
+      button.disabled = false;
+    }
+  });
+</script>

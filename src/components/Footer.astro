@@ -1,0 +1,22 @@
+---
+import { getSettings } from '../lib';
+import SocialLinks from './SocialLinks.astro';
+
+const s = await getSettings();
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-neutral text-neutral-content">
+  <div class="footer mx-auto max-w-6xl p-8 pb-24 sm:footer-horizontal md:pb-8">
+    <aside>
+      <p class="font-display text-lg font-bold">{s.companyName}</p>
+      <p>{s.address}</p>
+      <p>Customer care: <a class="link link-accent" href={`tel:${s.phone.replace(/\s/g, '')}`}>{s.phone}</a></p>
+      <p class="mt-2 text-xs opacity-60">© {year} {s.companyName}</p>
+    </aside>
+    <nav class="sm:place-self-center sm:justify-self-end">
+      <h2 class="footer-title">Follow us</h2>
+      <SocialLinks />
+    </nav>
+  </div>
+</footer>

@@ -1,0 +1,101 @@
+---
+import { Image } from 'astro:assets';
+import { getSlides } from '../lib';
+
+const slides = await getSlides();
+---
+
+<!-- daisyUI carousel: native scroll-snap, so it swipes on phones; the script only adds autoplay, arrows and dots -->
+<section id="home" class="relative" aria-roledescription="carousel" aria-label="Highlights" data-carousel>
+  <div class="carousel h-[68svh] max-h-[720px] min-h-[360px] w-full bg-neutral" data-track>
+    {
+      slides.map((slide, i) => (
+        <div class="carousel-item relative w-full" role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${slides.length}`}>
+          <Image
+            src={slide.data.image}
+            alt=""
+            widths={[640, 1024, 1600, 2400]}
+            sizes="100vw"
+            loading={i === 0 ? 'eager' : 'lazy'}
+            fetchpriority={i === 0 ? 'high' : undefined}
+            class="h-full w-full object-cover"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
+          <div class="absolute inset-x-0 bottom-16 px-6 text-center text-white">
+            <h2 class="text-3xl font-bold drop-shadow-lg sm:text-5xl">{slide.data.title}</h2>
+            {slide.data.subtitle && <p lang="si" class="mt-2 text-lg text-amber-100 sm:text-2xl">{slide.data.subtitle}</p>}
+          </div>
+        </div>
+      ))
+    }
+  </div>
+
+  {
+    slides.length > 1 && (
+      <>
+        <button class="btn btn-circle btn-ghost absolute top-1/2 left-3 hidden -translate-y-1/2 bg-black/30 text-2xl text-white hover:bg-black/55 sm:inline-flex" data-dir="-1" aria-label="Previous slide">
+          ‹
+        </button>
+        <button class="btn btn-circle btn-ghost absolute top-1/2 right-3 hidden -translate-y-1/2 bg-black/30 text-2xl text-white hover:bg-black/55 sm:inline-flex" data-dir="1" aria-label="Next slide">
+          ›
+        </button>
+        <div class="absolute inset-x-0 bottom-5 flex justify-center gap-2">
+          {slides.map((_, i) => (
+            <button
+              data-index={i}
+              aria-label={`Go to slide ${i + 1}`}
+              class="size-2.5 rounded-full border-2 border-white transition aria-[current=true]:w-6 aria-[current=true]:border-accent aria-[current=true]:bg-accent"
+              aria-current={i === 0 ? 'true' : undefined}
+            />
+          ))}
+        </div>
+      </>
+    )
+  }
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-carousel]');
+  const track = root?.querySelector<HTMLElement>('[data-track]');
+  if (root && track) {
+    const count = track.children.length;
+    const dots = [...root.querySelectorAll<HTMLButtonElement>('[data-index]')];
+    const current = () => Math.round(track.scrollLeft / track.clientWidth);
+    const go = (i: number) => track.scrollTo({ left: ((i + count) % count) * track.clientWidth, behavior: 'smooth' });
+
+    track.addEventListener(
+      'scroll',
+      () => {
+        const c = current();
+        dots.forEach((d, n) => (n === c ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current')));
+      },
+      { passive: true },
+    );
+
+    let timer: number | undefined;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const stop = () => window.clearInterval(timer);
+    const start = () => {
+      stop();
+      if (!reducedMotion && count > 1) timer = window.setInterval(() => go(current() + 1), 6000);
+    };
+
+    root.querySelectorAll<HTMLButtonElement>('[data-dir]').forEach((b) =>
+      b.addEventListener('click', () => {
+        go(current() + Number(b.dataset.dir));
+        start();
+      }),
+    );
+    dots.forEach((d) =>
+      d.addEventListener('click', () => {
+        go(Number(d.dataset.index));
+        start();
+      }),
+    );
+    root.addEventListener('mouseenter', stop);
+    root.addEventListener('mouseleave', start);
+    track.addEventListener('touchstart', stop, { passive: true });
+    track.addEventListener('touchend', start, { passive: true });
+    start();
+  }
+</script>
