@@ -10,3 +10,12 @@ youtube: https://www.youtube.com/channel/UCBiHq1uAEpm57m3g6mfxy3g
 darazStore: https://www.daraz.lk/walgama-ayurveda-121123006/
 formspreeId: mqkqjroz
 mapQuery: Walgama Ayurveda
+highlights:
+  - value: '1952'
+    label: Established
+  - value: 143+
+    label: Ayurvedic products
+  - value: SLSI
+    label: Certified production
+  - value: Island-wide
+    label: Home delivery

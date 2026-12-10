@@ -23,7 +23,8 @@ const products = await getProducts(category.id);
       </ul>
     </div>
 
-    <h1 class="text-3xl font-bold text-primary sm:text-4xl">{category.data.name}</h1>
+    <p class="eyebrow">Products</p>
+    <h1 class="mt-2 text-4xl text-primary sm:text-5xl">{category.data.name}</h1>
     {category.data.nameSinhala && <p lang="si" class="text-lg text-base-content/70">{category.data.nameSinhala}</p>}
 
     <!-- quick switch between categories; scrolls sideways on phones -->
@@ -34,7 +35,10 @@ const products = await getProducts(category.id);
             <li>
               <a
                 href={categoryUrl(c.id)}
-                class:list={['badge badge-lg whitespace-nowrap', c.id === category.id ? 'badge-primary' : 'badge-outline hover:badge-primary']}
+                class:list={[
+                  'block rounded-full px-4 py-2 text-sm font-semibold whitespace-nowrap ring-1 transition',
+                  c.id === category.id ? 'bg-primary text-primary-content ring-primary' : 'bg-base-100 text-base-content/80 ring-base-300 hover:text-primary hover:ring-primary/50',
+                ]}
                 aria-current={c.id === category.id ? 'page' : undefined}
               >
                 {c.data.name}
@@ -45,7 +49,7 @@ const products = await getProducts(category.id);
       </ul>
     </nav>
 
-    <div class="mt-6 grid grid-cols-2 gap-3 sm:gap-6 md:grid-cols-3 lg:grid-cols-4">
+    <div class="mt-8 grid grid-cols-2 gap-3 sm:gap-6 md:grid-cols-3 lg:grid-cols-4">
       {products.map((p) => <Tile href={productUrl(p.id)} title={p.data.name} titleSinhala={p.data.nameSinhala} image={p.data.image} />)}
     </div>
     {products.length === 0 && <p class="mt-6 text-base-content/70">No products in this category yet.</p>}

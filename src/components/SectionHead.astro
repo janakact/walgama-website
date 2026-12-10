@@ -1,0 +1,16 @@
+---
+interface Props {
+  eyebrow?: string;
+  title: string;
+  /** light text for dark backgrounds */
+  invert?: boolean;
+}
+
+const { eyebrow, title, invert = false } = Astro.props;
+---
+
+<div class="section-head">
+  {eyebrow && <p class:list={['eyebrow', { 'text-accent': invert }]}>{eyebrow}</p>}
+  <h2 class:list={['section-title mt-2', { 'text-white': invert }]}>{title}</h2>
+  <slot />
+</div>

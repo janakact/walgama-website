@@ -1,22 +1,31 @@
 ---
 import type { ImageMetadata } from 'astro';
 import Tile from './Tile.astro';
+import SectionHead from './SectionHead.astro';
 import { getCategories, getProducts, categoryUrl } from '../lib';
 
 const categories = await getCategories();
 const products = await getProducts();
 // categories without their own picture borrow their first product's
-const imageFor = (id: string, own?: ImageMetadata) =>
-  own ?? products.find((p) => p.data.category.id === id && p.data.image)?.data.image;
+const firstProductImage = (id: string): ImageMetadata | undefined =>
+  products.find((p) => p.data.category.id === id && p.data.image)?.data.image;
 ---
 
-<section id="products" class="px-4 py-16 sm:py-20">
+<section id="products" class="px-4 py-16 sm:py-24">
   <div class="mx-auto max-w-6xl">
-    <h2 class="section-title mb-10">Products</h2>
+    <SectionHead eyebrow="What we make" title="Our products">
+      <p class="mt-3 text-base-content/70">Traditional oils, syrups and herbal remedies, grouped by what they help with.</p>
+    </SectionHead>
     <div class="grid grid-cols-2 gap-3 sm:gap-6 md:grid-cols-3 lg:grid-cols-4">
       {
         categories.map((c) => (
-          <Tile href={categoryUrl(c.id)} title={c.data.name} titleSinhala={c.data.nameSinhala} image={imageFor(c.id, c.data.image)} />
+          <Tile
+            href={categoryUrl(c.id)}
+            title={c.data.name}
+            titleSinhala={c.data.nameSinhala}
+            image={c.data.image ?? firstProductImage(c.id)}
+            fit={c.data.image ? 'cover' : 'contain'}
+          />
         ))
       }
     </div>

@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets';
+import SectionHead from './SectionHead.astro';
 import { getPage } from '../lib';
 
 const about = await getPage('about');
@@ -9,36 +10,46 @@ const blocks = [
 ];
 ---
 
-<section id="about" class="bg-gradient-to-br from-neutral to-primary px-4 py-16 text-neutral-content sm:py-20">
-  <div class="mx-auto max-w-6xl">
-    <h2 class="section-title mb-10 text-white">About us</h2>
+<section id="about" class="relative overflow-hidden bg-neutral px-4 py-16 text-neutral-content sm:py-24">
+  <!-- soft glow and a faint leaf behind the content -->
+  <div class="pointer-events-none absolute -top-40 -right-40 size-[32rem] rounded-full bg-primary/60 blur-3xl" aria-hidden="true"></div>
+  <svg class="pointer-events-none absolute -bottom-16 -left-16 size-80 text-white/[0.04]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8Z"></path>
+  </svg>
 
-    <div class="grid items-center gap-8 md:grid-cols-[260px_1fr] md:gap-12">
+  <div class="relative mx-auto max-w-6xl">
+    <SectionHead eyebrow="Our story" title="About us" invert />
+
+    <div class="grid items-center gap-10 md:grid-cols-[300px_1fr] md:gap-14">
       {
         about.founderImage && (
-          <Image
-            src={about.founderImage}
-            alt="Founder of Walgama Ayurveda"
-            width={520}
-            class="mx-auto aspect-square w-48 rounded-full object-cover ring-4 ring-secondary md:w-full"
-          />
+          <figure class="mx-auto w-56 md:w-full">
+            <Image
+              src={about.founderImage}
+              alt="Founder of Walgama Ayurveda"
+              width={600}
+              class="aspect-[4/5] w-full rounded-[2rem] object-cover shadow-2xl ring-1 ring-white/15"
+            />
+            <figcaption class="mt-3 text-center text-sm text-neutral-content/70">Founder · est. 1952</figcaption>
+          </figure>
         )
       }
-      <div class="space-y-4 text-lg">
-        <p>{about.aboutEnglish}</p>
-        {about.aboutSinhala && <p lang="si" class="text-base opacity-85">{about.aboutSinhala}</p>}
+      <div class="space-y-5">
+        <p class="text-lg leading-relaxed text-white/95">{about.aboutEnglish}</p>
+        {about.aboutSinhala && <p lang="si" class="text-neutral-content/75">{about.aboutSinhala}</p>}
       </div>
     </div>
 
-    <div class="mt-12 grid gap-6 md:grid-cols-2">
+    <div class="mt-14 grid gap-5 md:grid-cols-2">
       {
         blocks.map((b) => (
-          <div class="card bg-white/5 ring-1 ring-white/10">
-            <div class="card-body">
-              <h3 class="card-title text-2xl text-accent">{b.title}</h3>
-              <p>{b.en}</p>
-              {b.si && <p lang="si" class="opacity-85">{b.si}</p>}
-            </div>
+          <div class="rounded-2xl bg-white/[0.06] p-6 ring-1 ring-white/10 backdrop-blur-sm sm:p-8">
+            <h3 class="flex items-center gap-3 text-2xl text-accent">
+              <span class="h-px w-8 bg-accent/60" aria-hidden="true" />
+              {b.title}
+            </h3>
+            <p class="mt-4 text-white/90">{b.en}</p>
+            {b.si && <p lang="si" class="mt-3 text-sm text-neutral-content/70">{b.si}</p>}
           </div>
         ))
       }
@@ -46,20 +57,20 @@ const blocks = [
 
     {
       about.achievements.length > 0 && (
-        <>
-          <h3 class="mt-14 mb-6 text-center text-2xl font-bold text-white">Achievements</h3>
-          <div class="mx-auto grid max-w-3xl gap-6 sm:grid-cols-2">
+        <div class="mt-16">
+          <h3 class="text-center text-2xl text-white">Achievements</h3>
+          <div class="mx-auto mt-8 grid max-w-3xl gap-5 sm:grid-cols-2">
             {about.achievements.map((a) => (
-              <figure class="card bg-white/5 p-5 text-center ring-1 ring-white/10">
-                {a.image && <Image src={a.image} alt="" width={360} class="mx-auto mb-4 max-h-56 w-auto" />}
+              <figure class="flex flex-col items-center rounded-2xl bg-gradient-to-b from-white/[0.08] to-transparent p-6 text-center ring-1 ring-white/10">
+                {a.image && <Image src={a.image} alt="" width={360} class="mb-5 h-44 w-auto object-contain drop-shadow-xl" />}
                 <figcaption>
-                  <p class="font-semibold">{a.english}</p>
-                  {a.sinhala && <p lang="si" class="text-sm opacity-85">{a.sinhala}</p>}
+                  <p class="font-semibold text-white">{a.english}</p>
+                  {a.sinhala && <p lang="si" class="mt-1 text-sm text-neutral-content/70">{a.sinhala}</p>}
                 </figcaption>
               </figure>
             ))}
           </div>
-        </>
+        </div>
       )
     }
   </div>

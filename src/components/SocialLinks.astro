@@ -28,12 +28,12 @@ const links = [
 ].filter((l) => l.href);
 ---
 
-<ul class="flex gap-4">
+<ul class="flex gap-3">
   {
     links.map((l) => (
       <li>
-        <a href={l.href} target="_blank" rel="noopener" aria-label={l.label} class="opacity-80 transition hover:text-accent hover:opacity-100">
-          <svg class="size-7" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <a href={l.href} target="_blank" rel="noopener" aria-label={l.label} class="grid size-10 place-items-center rounded-full bg-white/10 transition hover:bg-accent hover:text-accent-content">
+          <svg class="size-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d={l.path} />
           </svg>
         </a>

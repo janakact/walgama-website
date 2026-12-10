@@ -1,22 +1,39 @@
 ---
-import { getSettings } from '../lib';
+import { getCategories, getSettings, categoryUrl, navLinks } from '../lib';
 import SocialLinks from './SocialLinks.astro';
 
 const s = await getSettings();
+const categories = await getCategories();
 const year = new Date().getFullYear();
 ---
 
 <footer class="bg-neutral text-neutral-content">
-  <div class="footer mx-auto max-w-6xl p-8 pb-24 sm:footer-horizontal md:pb-8">
-    <aside>
-      <p class="font-display text-lg font-bold">{s.companyName}</p>
-      <p>{s.address}</p>
-      <p>Customer care: <a class="link link-accent" href={`tel:${s.phone.replace(/\s/g, '')}`}>{s.phone}</a></p>
-      <p class="mt-2 text-xs opacity-60">© {year} {s.companyName}</p>
-    </aside>
-    <nav class="sm:place-self-center sm:justify-self-end">
-      <h2 class="footer-title">Follow us</h2>
-      <SocialLinks />
+  <div class="mx-auto grid max-w-6xl gap-10 px-4 pt-14 pb-28 sm:grid-cols-2 md:pb-14 lg:grid-cols-[2fr_1fr_1.4fr]">
+    <div>
+      <p class="font-display text-2xl text-white">{s.shortName}</p>
+      <p class="mt-3 max-w-sm text-sm text-neutral-content/70">{s.description}</p>
+      <div class="mt-6"><SocialLinks /></div>
+    </div>
+
+    <nav aria-label="Footer">
+      <h2 class="eyebrow text-accent">Explore</h2>
+      <ul class="mt-4 space-y-2 text-sm">
+        {navLinks.map((l) => <li><a class="text-neutral-content/80 hover:text-accent" href={l.href}>{l.label}</a></li>)}
+      </ul>
     </nav>
+
+    <div>
+      <h2 class="eyebrow text-accent">Products</h2>
+      <ul class="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
+        {categories.map((c) => <li><a class="text-neutral-content/80 hover:text-accent" href={categoryUrl(c.id)}>{c.data.name}</a></li>)}
+      </ul>
+    </div>
+  </div>
+
+  <div class="border-t border-white/10">
+    <div class="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-5 text-xs text-neutral-content/60 sm:flex-row sm:justify-between">
+      <p>© {year} {s.companyName}</p>
+      <p>{s.address} · <a class="hover:text-accent" href={`tel:${s.phone.replace(/\s/g, '')}`}>{s.phone}</a></p>
+    </div>
   </div>
 </footer>

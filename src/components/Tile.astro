@@ -7,16 +7,18 @@ interface Props {
   title: string;
   titleSinhala?: string;
   image?: ImageMetadata;
+  /** photos fill the frame; product packshots are shown whole */
+  fit?: 'cover' | 'contain';
 }
 
-const { href, title, titleSinhala, image } = Astro.props;
+const { href, title, titleSinhala, image, fit = 'contain' } = Astro.props;
 ---
 
 <a
   href={href}
-  class="card group overflow-hidden bg-base-100 shadow-sm ring-1 ring-base-300 transition hover:-translate-y-1 hover:shadow-lg"
+  class="group flex flex-col overflow-hidden rounded-2xl bg-base-100 ring-1 ring-base-300/80 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-primary/10 hover:ring-secondary/40"
 >
-  <figure class="aspect-square bg-gradient-to-b from-base-200 to-base-300/60 sm:aspect-[4/3]">
+  <div class="relative aspect-square overflow-hidden bg-[radial-gradient(circle_at_50%_40%,white,var(--color-base-200))] sm:aspect-[5/4]">
     {
       image ? (
         <Image
@@ -24,15 +26,26 @@ const { href, title, titleSinhala, image } = Astro.props;
           alt=""
           widths={[240, 400, 560]}
           sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 280px"
-          class="h-full w-full object-contain p-3 transition group-hover:scale-105"
+          class:list={[
+            'h-full w-full transition duration-500 group-hover:scale-105',
+            fit === 'cover' ? 'object-cover' : 'object-contain p-4 sm:p-5',
+          ]}
         />
       ) : (
-        <span class="text-5xl" aria-hidden="true">🌿</span>
+        <span class="grid h-full place-items-center text-5xl" aria-hidden="true">🌿</span>
       )
     }
-  </figure>
-  <div class="card-body gap-0.5 p-3 sm:p-4">
-    <h3 class="card-title text-base leading-snug sm:text-lg">{title}</h3>
-    {titleSinhala && <p lang="si" class="text-sm text-base-content/70">{titleSinhala}</p>}
+  </div>
+  <div class="flex flex-1 items-end justify-between gap-2 border-t border-base-300/60 p-3 sm:p-4">
+    <div class="min-w-0">
+      <h3 class="font-display text-[1.05rem] leading-snug font-semibold text-base-content sm:text-lg">{title}</h3>
+      {titleSinhala && <p lang="si" class="text-sm text-base-content/65">{titleSinhala}</p>}
+    </div>
+    <span
+      class="mb-1 hidden size-8 shrink-0 place-items-center rounded-full bg-base-200 text-primary transition group-hover:bg-secondary group-hover:text-secondary-content sm:grid"
+      aria-hidden="true"
+    >
+      <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"></path></svg>
+    </span>
   </div>
 </a>

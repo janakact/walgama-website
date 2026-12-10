@@ -1,13 +1,14 @@
 ---
 import { Image } from 'astro:assets';
-import { getSlides } from '../lib';
+import { getSettings, getSlides } from '../lib';
 
 const slides = await getSlides();
+const s = await getSettings();
 ---
 
 <!-- daisyUI carousel: native scroll-snap, so it swipes on phones; the script only adds autoplay, arrows and dots -->
 <section id="home" class="relative" aria-roledescription="carousel" aria-label="Highlights" data-carousel>
-  <div class="carousel h-[68svh] max-h-[720px] min-h-[360px] w-full bg-neutral" data-track>
+  <div class="carousel h-[72svh] max-h-[680px] min-h-[420px] w-full bg-neutral" data-track>
     {
       slides.map((slide, i) => (
         <div class="carousel-item relative w-full" role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${slides.length}`}>
@@ -20,10 +21,21 @@ const slides = await getSlides();
             fetchpriority={i === 0 ? 'high' : undefined}
             class="h-full w-full object-cover"
           />
-          <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
-          <div class="absolute inset-x-0 bottom-16 px-6 text-center text-white">
-            <h2 class="text-3xl font-bold drop-shadow-lg sm:text-5xl">{slide.data.title}</h2>
-            {slide.data.subtitle && <p lang="si" class="mt-2 text-lg text-amber-100 sm:text-2xl">{slide.data.subtitle}</p>}
+          <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/10 sm:bg-gradient-to-r sm:from-black/75 sm:via-black/35 sm:to-transparent" />
+          <div class="absolute inset-0 mx-auto flex max-w-6xl flex-col justify-end px-5 pb-24 text-white sm:justify-center sm:px-8 sm:pb-0 lg:px-16">
+            <div class="max-w-xl">
+              <p class="eyebrow text-accent">Since 1952 · Eheliyagoda</p>
+              <h2 class="mt-3 text-[2rem] leading-tight drop-shadow sm:text-5xl">{slide.data.title}</h2>
+              {slide.data.subtitle && <p lang="si" class="mt-3 text-lg text-white/85 sm:text-xl">{slide.data.subtitle}</p>}
+              <div class="mt-6 flex flex-wrap gap-3">
+                <a href="/#products" class="btn btn-secondary rounded-full px-6 shadow-lg">Our products</a>
+                {s.whatsapp && (
+                  <a href={`https://wa.me/${s.whatsapp}`} target="_blank" rel="noopener" class="btn rounded-full border-white/60 bg-white/10 px-6 text-white backdrop-blur hover:bg-white/20">
+                    Order on WhatsApp
+                  </a>
+                )}
+              </div>
+            </div>
           </div>
         </div>
       ))
@@ -33,13 +45,13 @@ const slides = await getSlides();
   {
     slides.length > 1 && (
       <>
-        <button class="btn btn-circle btn-ghost absolute top-1/2 left-3 hidden -translate-y-1/2 bg-black/30 text-2xl text-white hover:bg-black/55 sm:inline-flex" data-dir="-1" aria-label="Previous slide">
+        <button class="btn btn-circle btn-ghost absolute top-1/2 left-4 hidden -translate-y-1/2 bg-black/25 text-2xl text-white backdrop-blur hover:bg-black/50 lg:inline-flex" data-dir="-1" aria-label="Previous slide">
           ‹
         </button>
-        <button class="btn btn-circle btn-ghost absolute top-1/2 right-3 hidden -translate-y-1/2 bg-black/30 text-2xl text-white hover:bg-black/55 sm:inline-flex" data-dir="1" aria-label="Next slide">
+        <button class="btn btn-circle btn-ghost absolute top-1/2 right-4 hidden -translate-y-1/2 bg-black/25 text-2xl text-white backdrop-blur hover:bg-black/50 lg:inline-flex" data-dir="1" aria-label="Next slide">
           ›
         </button>
-        <div class="absolute inset-x-0 bottom-5 flex justify-center gap-2">
+        <div class="absolute inset-x-0 bottom-14 flex justify-center gap-2 sm:bottom-16">
           {slides.map((_, i) => (
             <button
               data-index={i}

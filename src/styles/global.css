@@ -41,7 +41,7 @@
 
 @theme {
   --font-sans: 'Lato', 'Noto Sans Sinhala', ui-sans-serif, system-ui, sans-serif;
-  --font-display: 'Raleway', 'Noto Sans Sinhala', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Fraunces', 'Noto Serif Sinhala', Georgia, serif;
   --font-sinhala: 'Noto Sans Sinhala', 'Iskoola Pota', sans-serif;
 }
 
@@ -55,7 +55,13 @@
   h2,
   h3 {
     font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.01em;
     text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
   }
 
   /* Sinhala needs a little more line height for vowel signs above and below */
@@ -71,11 +77,21 @@
   }
 }
 
+/* Small gold label above a section heading */
+@utility eyebrow {
+  @apply font-sans text-xs font-bold tracking-[0.2em] text-secondary uppercase;
+}
+
 @utility section-title {
-  @apply font-display text-3xl font-bold text-primary text-center sm:text-4xl;
+  @apply font-display text-3xl font-semibold text-primary sm:text-4xl;
+}
+
+/* Centred heading block: eyebrow, title and a short leaf-green rule */
+@utility section-head {
+  @apply mx-auto mb-10 max-w-2xl text-center sm:mb-12;
 
   &::after {
     content: '';
-    @apply mx-auto mt-3 block h-1 w-16 rounded-full bg-secondary;
+    @apply mx-auto mt-4 block h-0.5 w-14 rounded-full bg-secondary/70;
   }
 }

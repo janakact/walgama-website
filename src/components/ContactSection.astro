@@ -5,28 +5,48 @@ const s = await getSettings();
 const tel = s.phone.replace(/\s/g, '');
 ---
 
-<section id="contact" class="bg-base-200 px-4 py-16 sm:py-20">
-  <div class="mx-auto grid max-w-6xl gap-10 md:grid-cols-2">
+<section id="contact" class="bg-base-200/70 px-4 py-16 sm:py-24">
+  <div class="mx-auto grid max-w-6xl gap-10 md:grid-cols-2 md:gap-14">
     <div>
-      <h2 class="section-title mb-8 md:text-left md:after:mx-0">Contact us</h2>
-      <p class="font-semibold">{s.companyName}</p>
-      <p>{s.address}</p>
+      <p class="eyebrow">Get in touch</p>
+      <h2 class="section-title mt-2">Contact us</h2>
 
-      <div class="my-6 flex flex-wrap gap-3">
-        <a class="btn btn-primary" href={`tel:${tel}`}>📞 {s.phone}</a>
-        {s.whatsapp && <a class="btn btn-success text-white" href={`https://wa.me/${s.whatsapp}`} target="_blank" rel="noopener">WhatsApp</a>}
+      <ul class="mt-8 space-y-4">
+        <li class="flex gap-4">
+          <span class="grid size-11 shrink-0 place-items-center rounded-full bg-primary/10 text-primary" aria-hidden="true">
+            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg>
+          </span>
+          <div>
+            <p class="font-semibold">{s.companyName}</p>
+            <p class="text-base-content/70">{s.address}</p>
+          </div>
+        </li>
+        <li class="flex gap-4">
+          <span class="grid size-11 shrink-0 place-items-center rounded-full bg-primary/10 text-primary" aria-hidden="true">
+            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 0 1 2-2h3.3a1 1 0 0 1 .95.68l1.5 4.5a1 1 0 0 1-.5 1.21l-2.26 1.13a11 11 0 0 0 5.52 5.52l1.13-2.26a1 1 0 0 1 1.21-.5l4.5 1.5a1 1 0 0 1 .68.95V19a2 2 0 0 1-2 2h-1C9.72 21 3 14.28 3 6V5Z"></path></svg>
+          </span>
+          <div>
+            <p class="font-semibold">Customer care</p>
+            <a class="link-hover text-base-content/70" href={`tel:${tel}`}>{s.phone}</a>
+          </div>
+        </li>
+      </ul>
+
+      <div class="my-8 flex flex-wrap gap-3">
+        <a class="btn btn-primary rounded-full px-6" href={`tel:${tel}`}>Call us</a>
+        {s.whatsapp && <a class="btn rounded-full border-0 bg-[#25d366] px-6 text-white hover:bg-[#1ebe5b]" href={`https://wa.me/${s.whatsapp}`} target="_blank" rel="noopener">WhatsApp</a>}
       </div>
 
       {
         s.formspreeId && (
-          <form class="card bg-base-100 shadow-sm" action={`https://formspree.io/f/${s.formspreeId}`} method="POST" data-contact-form>
-            <fieldset class="fieldset card-body">
-              <legend class="fieldset-legend text-lg">Send us a message</legend>
+          <form class="rounded-2xl bg-base-100 shadow-sm ring-1 ring-base-300/80" action={`https://formspree.io/f/${s.formspreeId}`} method="POST" data-contact-form>
+            <fieldset class="fieldset gap-1 p-6 sm:p-8">
+              <legend class="fieldset-legend float-left mb-2 w-full font-display text-xl font-semibold">Send us a message</legend>
               <label class="label" for="cf-email">Email address</label>
               <input id="cf-email" class="input w-full" type="email" name="_replyto" required autocomplete="email" />
               <label class="label" for="cf-message">Your message</label>
               <textarea id="cf-message" class="textarea w-full" name="message" rows="5" required />
-              <button class="btn btn-secondary mt-3 w-full sm:w-auto sm:self-start" type="submit">Send</button>
+              <button class="btn btn-secondary mt-4 w-full rounded-full px-8 sm:w-auto sm:self-start" type="submit">Send</button>
               <p class="text-sm" role="status" data-status />
             </fieldset>
           </form>
@@ -36,7 +56,7 @@ const tel = s.phone.replace(/\s/g, '');
     {
       s.mapQuery && (
         <iframe
-          class="h-80 w-full rounded-box border-0 shadow-md md:h-full md:min-h-[420px]"
+          class="h-80 w-full rounded-2xl border-0 shadow-md ring-1 ring-base-300 md:h-full md:min-h-[460px]"
           title="Map to Walgama Ayurveda"
           loading="lazy"
           src={`https://maps.google.com/maps?q=${encodeURIComponent(s.mapQuery)}&z=13&output=embed`}

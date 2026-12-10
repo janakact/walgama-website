@@ -81,6 +81,7 @@ const settings = defineCollection({
     darazStore: z.url().optional(),
     formspreeId: z.string().optional(),
     mapQuery: z.string().optional(),
+    highlights: z.array(z.object({ value: z.string(), label: z.string() })).default([]),
   }),
 });
 

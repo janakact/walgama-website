@@ -178,3 +178,12 @@ collections:
           - { name: darazStore, label: Daraz store, widget: string, required: false }
           - { name: formspreeId, label: Formspree form ID, widget: string, required: false, hint: 'Contact form messages are emailed through Formspree.' }
           - { name: mapQuery, label: Google Maps search, widget: string, required: false }
+          - name: highlights
+            label: Highlights
+            label_singular: Highlight
+            widget: list
+            required: false
+            hint: 'Short facts shown in a strip under the home page slides, e.g. "1952" / "Established".'
+            fields:
+              - { name: value, label: Big text, widget: string }
+              - { name: label, label: Small text, widget: string }
