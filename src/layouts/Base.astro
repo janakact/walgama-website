@@ -41,6 +41,24 @@ const ogImage = new URL(image, Astro.site);
     <meta property="og:image" content={ogImage} />
     <meta name="twitter:card" content="summary_large_image" />
 
+    <script is:inline>
+      // Blur-up images (components/Img.astro): when the real image arrives, sharpen it in and drop the
+      // placeholder. Registered in <head> so no load is missed; load does not bubble, hence the capture phase.
+      document.addEventListener(
+        'load',
+        (e) => {
+          const img = e.target;
+          if (!(img instanceof HTMLImageElement) || !img.hasAttribute('data-lqip')) return;
+          const done = () => (img.style.background = 'none');
+          // images that were already cached appear at once; the rest fade in over the placeholder
+          if (performance.now() < 300 || matchMedia('(prefers-reduced-motion: reduce)').matches) return done();
+          img.addEventListener('animationend', done, { once: true });
+          img.classList.add('lqip-in');
+        },
+        true,
+      );
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

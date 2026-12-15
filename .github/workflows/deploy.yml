@@ -25,6 +25,12 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      # Optimised images (AVIF/WebP) are cached between runs, so only new or changed photos are encoded
+      - uses: actions/cache@v5
+        with:
+          path: node_modules/.astro
+          key: astro-${{ hashFiles('package-lock.json') }}-${{ github.sha }}
+          restore-keys: astro-${{ hashFiles('package-lock.json') }}-
       - run: npm run build
       - uses: actions/upload-pages-artifact@v5
         with:

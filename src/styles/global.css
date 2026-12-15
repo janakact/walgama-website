@@ -95,3 +95,13 @@
     @apply mx-auto mt-4 block h-0.5 w-14 rounded-full bg-secondary/70;
   }
 }
+
+/* Blur-up images: the sharp image comes into focus over its placeholder (see Base.astro) */
+@keyframes lqip-in {
+  from {
+    filter: blur(12px) var(--tw-drop-shadow,);
+  }
+}
+.lqip-in {
+  animation: lqip-in 0.5s ease-out;
+}

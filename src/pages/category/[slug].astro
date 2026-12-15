@@ -50,7 +50,7 @@ const products = await getProducts(category.id);
     </nav>
 
     <div class="mt-8 grid grid-cols-2 gap-3 sm:gap-6 md:grid-cols-3 lg:grid-cols-4">
-      {products.map((p) => <Tile href={productUrl(p.id)} title={p.data.name} titleSinhala={p.data.nameSinhala} image={p.data.image} />)}
+      {products.map((p, i) => <Tile priority={i < 4} href={productUrl(p.id)} title={p.data.name} titleSinhala={p.data.nameSinhala} image={p.data.image} />)}
     </div>
     {products.length === 0 && <p class="mt-6 text-base-content/70">No products in this category yet.</p>}
   </div>

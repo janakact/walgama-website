@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import Img from './Img.astro';
 import SectionHead from './SectionHead.astro';
 import { getPage } from '../lib';
 
@@ -24,7 +24,7 @@ const blocks = [
       {
         about.founderImage && (
           <figure class="mx-auto w-56 md:w-full">
-            <Image
+            <Img
               src={about.founderImage}
               alt="Founder of Walgama Ayurveda"
               width={600}
@@ -62,7 +62,7 @@ const blocks = [
           <div class="mx-auto mt-8 grid max-w-3xl gap-5 sm:grid-cols-2">
             {about.achievements.map((a) => (
               <figure class="flex flex-col items-center rounded-2xl bg-gradient-to-b from-white/[0.08] to-transparent p-6 text-center ring-1 ring-white/10">
-                {a.image && <Image src={a.image} alt="" width={360} class="mb-5 h-44 w-auto object-contain drop-shadow-xl" />}
+                {a.image && <Img fit="contain" src={a.image} alt="" width={360} class="mb-5 h-44 w-auto object-contain drop-shadow-xl" />}
                 <figcaption>
                   <p class="font-semibold text-white">{a.english}</p>
                   {a.sinhala && <p lang="si" class="mt-1 text-sm text-neutral-content/70">{a.sinhala}</p>}

@@ -1,7 +1,8 @@
 ---
 import type { GetStaticPaths } from 'astro';
 import { getEntry } from 'astro:content';
-import { Image, getImage } from 'astro:assets';
+import { getImage } from 'astro:assets';
+import Img from '../../components/Img.astro';
 import Base from '../../layouts/Base.astro';
 import Tile from '../../components/Tile.astro';
 import { getProducts, getSettings, categoryUrl, productUrl } from '../../lib';
@@ -40,13 +41,15 @@ const details = [
       <div class="rounded-3xl bg-[radial-gradient(circle_at_50%_40%,white,var(--color-base-200))] p-6 ring-1 ring-base-300/80 sm:p-10 md:sticky md:top-24">
         {
           p.image && (
-            <Image
+            <Img
               src={p.image}
+              fit="contain"
+              fetchpriority="high"
               alt={p.name}
               widths={[360, 560, 840]}
               sizes="(max-width: 768px) 90vw, 420px"
               loading="eager"
-              class="mx-auto max-h-[420px] w-auto object-contain drop-shadow-xl"
+              class="mx-auto h-auto max-h-[420px] w-full object-contain drop-shadow-xl"
             />
           )
         }

@@ -1,0 +1,36 @@
+---
+// Responsive <picture> (AVIF, with WebP for older browsers) with a blur-up placeholder painted as the <img> background.
+// The inline script in Base.astro clears the placeholder once the real image has loaded.
+// <picture> is display: contents, so the <img> sizes against the parent exactly as a plain <img> would.
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import type { HTMLAttributes } from 'astro/types';
+import { blurPlaceholder } from '../placeholder';
+
+type Props = Omit<HTMLAttributes<'img'>, 'src' | 'width' | 'height' | 'style'> & {
+  src: ImageMetadata;
+  alt: string;
+  width?: number;
+  height?: number;
+  widths?: number[];
+  densities?: number[];
+  style?: string;
+  /** how the image sits in its box, so the placeholder lines up with it */
+  fit?: 'cover' | 'contain';
+};
+
+const { src, fit = 'cover', style, ...props } = Astro.props;
+// Picture's props are a union over local and remote images, which a spread of optional props cannot satisfy
+const rest = props as Record<string, unknown>;
+const placeholder = await blurPlaceholder(src, fit);
+---
+
+<Picture
+  src={src}
+  formats={['avif']}
+  fallbackFormat="webp"
+  pictureAttributes={{ class: 'contents' }}
+  data-lqip={placeholder ? '' : undefined}
+  style={placeholder ? `background:${placeholder} center/100% 100% no-repeat content-box;${style ?? ''}` : style}
+  {...rest}
+/>

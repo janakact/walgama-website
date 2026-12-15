@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import Img from './Img.astro';
 import { getSettings, getSlides } from '../lib';
 
 const slides = await getSlides();
@@ -12,7 +12,7 @@ const s = await getSettings();
     {
       slides.map((slide, i) => (
         <div class="carousel-item relative w-full" role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${slides.length}`}>
-          <Image
+          <Img
             src={slide.data.image}
             alt=""
             widths={[640, 1024, 1600, 2400]}
