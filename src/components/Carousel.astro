@@ -22,6 +22,16 @@ const s = await getSettings();
             class="h-full w-full object-cover"
           />
           <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/10 sm:bg-gradient-to-r sm:from-black/75 sm:via-black/35 sm:to-transparent" />
+          {slide.data.credit && (
+            <a
+              href={slide.data.creditLink}
+              target="_blank"
+              rel="noopener"
+              class="absolute top-2 right-3 z-10 max-w-[70%] truncate text-[10px] text-white/60 hover:text-white"
+            >
+              {slide.data.credit}
+            </a>
+          )}
           <div class="absolute inset-0 mx-auto flex max-w-6xl flex-col justify-end px-5 pb-24 text-white sm:justify-center sm:px-8 sm:pb-0 lg:px-16">
             <div class="max-w-xl">
               <p class="eyebrow text-accent">Since 1952 · Eheliyagoda</p>

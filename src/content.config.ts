@@ -12,6 +12,8 @@ const slides = defineCollection({
       title: z.string(),
       subtitle: z.string().optional(),
       image: image(),
+      credit: z.string().optional(),
+      creditLink: z.url().optional(),
     }),
 });
 

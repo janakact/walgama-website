@@ -56,6 +56,8 @@ collections:
       - { name: title, label: Title (English), widget: string }
       - { name: subtitle, label: Subtitle (Sinhala), widget: string, required: false }
       - { name: image, label: Picture, widget: image, hint: 'A wide landscape photo works best.' }
+      - { name: credit, label: Photo credit, widget: string, required: false, hint: 'Needed for photos taken from the internet, e.g. "Photo: Name / Wikimedia Commons, CC BY 4.0". Leave empty for your own photos.' }
+      - { name: creditLink, label: Photo credit link, widget: string, required: false, hint: 'Web page of the original photo.' }
 
   - name: categories
     label: Product categories
