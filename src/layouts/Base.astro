@@ -50,8 +50,11 @@ const ogImage = new URL(image, Astro.site);
           const img = e.target;
           if (!(img instanceof HTMLImageElement) || !img.hasAttribute('data-lqip')) return;
           const done = () => (img.style.background = 'none');
-          // images that were already cached appear at once; the rest fade in over the placeholder
-          if (performance.now() < 300 || matchMedia('(prefers-reduced-motion: reduce)').matches) return done();
+          // Only images that actually came over the network fade in. Cached ones appear at once: the memory
+          // cache leaves no timing entry, the HTTP cache transfers nothing, and a quick revalidation is instant.
+          const net = performance.getEntriesByName(img.currentSrc)[0];
+          const slow = net && net.transferSize > 0 && net.duration > 150;
+          if (!slow || matchMedia('(prefers-reduced-motion: reduce)').matches) return done();
           img.addEventListener('animationend', done, { once: true });
           img.classList.add('lqip-in');
         },
